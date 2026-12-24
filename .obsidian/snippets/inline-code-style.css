@@ -1,0 +1,78 @@
+/* 行内代码胶囊样式（浅色还原参考图 / 兼容深色模式 / 覆盖 code-styler 默认样式） */
+
+body.theme-light {
+  --inline-code-bg: #f1f1f1;
+  --inline-code-border: #d2d2d2;
+  --inline-code-color: #7f1d1d;
+  --inline-code-formatting-color: rgba(127, 29, 29, 0.45);
+}
+
+body.theme-dark {
+  --inline-code-bg: rgba(255, 255, 255, 0.08);
+  --inline-code-border: rgba(255, 255, 255, 0.16);
+  --inline-code-color: #f08a94;
+  --inline-code-formatting-color: rgba(240, 138, 148, 0.55);
+}
+
+/* 同步覆盖 code-styler 插件的行内代码 CSS 变量 */
+body.theme-light,
+body.theme-dark {
+  --code-styler-inline-font-weight: 400 !important;
+  --code-styler-inline-border-radius: 0.42em !important;
+  --code-styler-inline-padding-vertical: 0.12em !important;
+  --code-styler-inline-padding-horizontal: 0.42em !important;
+  --code-styler-inline-margin-horizontal: 0.06em !important;
+  --code-styler-inline-colour: var(--inline-code-color) !important;
+  --code-styler-inline-colour-active: var(--inline-code-color) !important;
+  --code-styler-inline-background-colour: var(--inline-code-bg) !important;
+}
+
+/* 阅读模式 & 实时预览 / 源码模式（排除多行代码块） */
+body .markdown-rendered :not(pre) > code:not([class*="blur"]),
+body .markdown-preview-view :not(pre) > code:not([class*="blur"]),
+body .cm-s-obsidian span.cm-inline-code:not(.cm-formatting-code),
+body .markdown-source-view.mod-cm6 .cm-content span.cm-inline-code:not(.cm-formatting-code),
+body.code-styler.code-styler-style-inline .cm-s-obsidian span.cm-inline-code:not(.cm-formatting-code),
+body.code-styler.code-styler-style-inline .cm-s-obsidian span.cm-formatting-code + span.cm-inline-code:not(.cm-formatting-code),
+body.code-styler.code-styler-style-inline .cm-s-obsidian span.code-styler-inline-opener ~ span.cm-inline-code:not(.cm-formatting-code),
+body.code-styler.code-styler-style-inline .markdown-rendered :not(pre) > code:not([class*="blur"]) {
+  font-family: var(--font-monospace);
+  font-size: 0.9em;
+  font-weight: 400;
+  font-style: normal;
+  color: var(--inline-code-color) !important;
+  background-color: var(--inline-code-bg) !important;
+  border: 1px solid var(--inline-code-border) !important;
+  border-radius: 0.42em !important;
+  padding: 0.12em 0.42em !important;
+  margin: 0 0.06em !important;
+  vertical-align: 0;
+  overflow-wrap: break-word;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* 粗体内的行内代码保留适当字重 */
+body .markdown-rendered :not(pre) > strong > code,
+body .markdown-rendered strong :not(pre) > code,
+body .cm-s-obsidian span.cm-inline-code.cm-strong:not(.cm-formatting-code) {
+  font-weight: 600;
+}
+
+/* 编辑时展开的反引号保持轻量淡色，避免多余背景或双层边框 */
+body .cm-s-obsidian span.cm-inline-code.cm-formatting-code,
+body .markdown-source-view.mod-cm6 .cm-content span.cm-inline-code.cm-formatting-code,
+body.code-styler.code-styler-style-inline .cm-s-obsidian span.cm-formatting-code,
+body.code-styler.code-styler-style-inline .cm-s-obsidian span.cm-formatting-code:has(+ span.cm-inline-code:not(.cm-formatting-code)),
+body.code-styler.code-styler-style-inline .cm-s-obsidian span.cm-inline-code:not(.cm-formatting-code) + span.cm-formatting-code {
+  font-family: var(--font-monospace);
+  font-size: 0.9em;
+  font-weight: 400;
+  font-style: normal;
+  color: var(--inline-code-formatting-color) !important;
+  background-color: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}

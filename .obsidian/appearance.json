@@ -4,7 +4,9 @@
   "enabledCssSnippets": [
     "text-spacing",
     "remove‑button‑bg.css",
-    "hide-properties-heading"
+    "hide-properties-heading",
+    "inline-code-style",
+    "table-style"
   ],
   "cssTheme": "Monokai",
   "accentColor": "#a0b3ba",

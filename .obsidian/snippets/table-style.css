@@ -1,0 +1,89 @@
+/* 表格样式（浅灰表头 + 统一底色 + 舒适单元格间距，还原参考图 / 兼容深色模式） */
+
+body.theme-light {
+  --table-header-background: #f5f5f5;
+  --table-header-background-hover: #efefef;
+  --table-header-color: var(--text-normal);
+  --table-header-weight: 600;
+  --table-row-background-hover: rgba(0, 0, 0, 0.02);
+  --table-row-alt-background: transparent;
+  --table-row-alt-background-hover: rgba(0, 0, 0, 0.02);
+  --table-border-color: #d9d9d9;
+  --custom-table-header-bg: #f5f5f5;
+  --custom-table-header-bg-hover: #efefef;
+  --custom-table-border: #d9d9d9;
+  --custom-table-row-bg: transparent;
+  --custom-table-row-hover: rgba(0, 0, 0, 0.02);
+}
+
+body.theme-dark {
+  --table-header-background: rgba(255, 255, 255, 0.07);
+  --table-header-background-hover: rgba(255, 255, 255, 0.1);
+  --table-header-color: var(--text-normal);
+  --table-header-weight: 600;
+  --table-row-background-hover: rgba(255, 255, 255, 0.03);
+  --table-row-alt-background: transparent;
+  --table-row-alt-background-hover: rgba(255, 255, 255, 0.03);
+  --table-border-color: rgba(255, 255, 255, 0.14);
+  --custom-table-header-bg: rgba(255, 255, 255, 0.07);
+  --custom-table-header-bg-hover: rgba(255, 255, 255, 0.1);
+  --custom-table-border: rgba(255, 255, 255, 0.14);
+  --custom-table-row-bg: transparent;
+  --custom-table-row-hover: rgba(255, 255, 255, 0.03);
+}
+
+/* 覆盖 Monokai 主题的蓝色表头 (#4c78cc) 及斑马纹背景 */
+body .markdown-rendered th,
+body .markdown-preview-view th,
+body .cm-table-widget th {
+  background-color: var(--custom-table-header-bg) !important;
+  color: var(--text-normal) !important;
+  font-weight: 600;
+  border-color: var(--custom-table-border) !important;
+  padding: 0.6em 0.75em !important;
+  line-height: 1.65;
+}
+
+body .markdown-rendered th:hover,
+body .markdown-preview-view th:hover,
+body .cm-table-widget th:hover {
+  background-color: var(--custom-table-header-bg-hover) !important;
+}
+
+/* 统一数据行底色，去掉隔行变色，增加单元格内边距与行距 */
+body .markdown-rendered tbody tr,
+body .markdown-rendered tbody tr:nth-child(odd),
+body .markdown-rendered tbody tr:nth-child(even),
+body .markdown-preview-view tbody tr,
+body .markdown-preview-view tbody tr:nth-child(odd),
+body .markdown-preview-view tbody tr:nth-child(even),
+body .cm-table-widget tbody tr,
+body .cm-table-widget tbody tr:nth-child(odd),
+body .cm-table-widget tbody tr:nth-child(even),
+body .markdown-rendered td,
+body .markdown-preview-view td,
+body .cm-table-widget td {
+  background-color: var(--custom-table-row-bg) !important;
+  border-color: var(--custom-table-border) !important;
+}
+
+body .markdown-rendered td,
+body .markdown-preview-view td,
+body .cm-table-widget td {
+  padding: 0.6em 0.75em !important;
+  line-height: 1.85;
+}
+
+body .markdown-rendered tbody tr:hover td,
+body .markdown-preview-view tbody tr:hover td,
+body .cm-table-widget tbody tr:hover td {
+  background-color: var(--custom-table-row-hover) !important;
+}
+
+/* 表格外框及分割线统一为细浅灰 */
+body .markdown-rendered table,
+body .markdown-preview-view table,
+body .cm-table-widget table {
+  border-collapse: collapse;
+  border-color: var(--custom-table-border) !important;
+}
