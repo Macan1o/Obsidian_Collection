@@ -6,7 +6,8 @@
     "remove‑button‑bg.css",
     "hide-properties-heading",
     "inline-code-style",
-    "table-style"
+    "table-style",
+    "claude-paper-style"
   ],
   "cssTheme": "Monokai",
   "accentColor": "#a0b3ba",

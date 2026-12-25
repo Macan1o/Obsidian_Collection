@@ -1,0 +1,360 @@
+/* =========================================================
+   方案 A：Typora Claude 纸感阅读风（适配 Monokai 框架）
+   - 暖米纸编辑区 + 微深侧栏空间分层
+   - 正文与标题统一衬线字体，UI 侧栏保持无衬线
+   - 一至六级标题统一墨黑，保留原字号，靠底细线 / 字重 / 留白建立层级
+   - 陶土橘 #D97757 作为唯一克制强调色（光标、链接、选中态）
+   - 兼容浅色 / 深色模式；保留现有行内代码胶囊与表格样式
+   ========================================================= */
+
+body.theme-light,
+body.theme-dark {
+  --claude-font-serif: "Anthropic Serif Web Text", Georgia, "Times New Roman", "Noto Serif SC", "Songti SC", serif;
+  --claude-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Avenir Next", "PingFang SC", system-ui, sans-serif;
+  --claude-accent: #d97757;
+}
+
+body.theme-light {
+  --claude-bg: #faf9f5;
+  --claude-bg-alt: #f4f2eb;
+  --claude-sidebar: #f2efe7;
+  --claude-sidebar-alt: #ebe7dc;
+  --claude-hover: #e8e6dc;
+  --claude-text: #1f1e1d;
+  --claude-heading: #141413;
+  --claude-muted: #5c5b55;
+  --claude-faint: #8f8e87;
+  --claude-border: rgba(31, 30, 29, 0.14);
+  --claude-heading-divider: rgba(31, 30, 29, 0.13);
+  --claude-quote-border: rgba(31, 30, 29, 0.22);
+  --claude-quote-text: #3d3d3a;
+  --claude-link: #b85636;
+  --claude-link-hover: #d97757;
+  --claude-selection: rgba(217, 119, 87, 0.18);
+  --claude-scroll: rgba(31, 30, 29, 0.2);
+  --claude-scroll-hover: rgba(31, 30, 29, 0.36);
+
+  /* 覆盖 Monokai 浅色基础色与杂色变量 */
+  --base-1: #faf9f5 !important;
+  --base-2: #f2efe7 !important;
+  --ribbon-background: var(--claude-sidebar) !important;
+  --background-primary: var(--claude-bg) !important;
+  --background-primary-alt: var(--claude-bg-alt) !important;
+  --background-secondary: var(--claude-sidebar) !important;
+  --background-secondary-alt: var(--claude-sidebar-alt) !important;
+  --background-modifier-border: var(--claude-border) !important;
+  --background-modifier-hover: var(--claude-hover) !important;
+  --background-modifier-form-field: #ffffffcc !important;
+  --text-normal: var(--claude-text) !important;
+  --text-muted: var(--claude-muted) !important;
+  --text-faint: var(--claude-faint) !important;
+  --text-accent: var(--claude-link) !important;
+  --text-accent-hover: var(--claude-link-hover) !important;
+  --text-selection: var(--claude-selection) !important;
+  --interactive-accent: var(--claude-accent) !important;
+  --interactive-accent-hover: var(--claude-link) !important;
+  --interactive-normal: var(--claude-bg-alt) !important;
+  --interactive-hover: var(--claude-hover) !important;
+  --link-color: var(--claude-link) !important;
+  --link-color-hover: var(--claude-link-hover) !important;
+  --link-external-color: var(--claude-link) !important;
+  --link-external-color-hover: var(--claude-link-hover) !important;
+  --nav-item-color: var(--claude-muted) !important;
+  --nav-item-color-hover: var(--claude-heading) !important;
+  --nav-item-color-active: var(--claude-heading) !important;
+  --nav-folder-item-color: var(--claude-text) !important;
+  --nav-collapse-icon-color: var(--claude-faint) !important;
+  --icon-color: var(--claude-muted) !important;
+  --icon-color-hover: var(--claude-heading) !important;
+  --tab-text-color: var(--claude-faint) !important;
+  --tab-text-color-focused: var(--claude-muted) !important;
+  --tab-text-color-active: var(--claude-heading) !important;
+  --tab-text-color-focused-active: var(--claude-heading) !important;
+  --tag-background: #ebe8df !important;
+  --tag-color: #3d3d3a !important;
+  --metadata-label-text-color: var(--claude-faint) !important;
+  --caret-color: var(--claude-accent) !important;
+  --scrollbar-thumb-bg: var(--claude-scroll) !important;
+  --scrollbar-active-thumb-bg: var(--claude-scroll-hover) !important;
+}
+
+body.theme-dark {
+  --claude-bg: #262624;
+  --claude-bg-alt: #2c2c2a;
+  --claude-sidebar: #1e1e1c;
+  --claude-sidebar-alt: #181816;
+  --claude-hover: #30302e;
+  --claude-text: #e8e6dc;
+  --claude-heading: #faf9f5;
+  --claude-muted: #b0aea5;
+  --claude-faint: #7e7d75;
+  --claude-border: rgba(222, 220, 209, 0.14);
+  --claude-heading-divider: rgba(222, 220, 209, 0.14);
+  --claude-quote-border: rgba(222, 220, 209, 0.22);
+  --claude-quote-text: #c2c0b6;
+  --claude-link: #e08e71;
+  --claude-link-hover: #f0a489;
+  --claude-selection: rgba(217, 119, 87, 0.28);
+  --claude-scroll: rgba(222, 220, 209, 0.22);
+  --claude-scroll-hover: rgba(222, 220, 209, 0.38);
+
+  --base-1: #262624 !important;
+  --base-2: #1e1e1c !important;
+  --ribbon-background: var(--claude-sidebar) !important;
+  --background-primary: var(--claude-bg) !important;
+  --background-primary-alt: var(--claude-bg-alt) !important;
+  --background-secondary: var(--claude-sidebar) !important;
+  --background-secondary-alt: var(--claude-sidebar-alt) !important;
+  --background-modifier-border: var(--claude-border) !important;
+  --background-modifier-hover: var(--claude-hover) !important;
+  --text-normal: var(--claude-text) !important;
+  --text-muted: var(--claude-muted) !important;
+  --text-faint: var(--claude-faint) !important;
+  --text-accent: var(--claude-link) !important;
+  --text-accent-hover: var(--claude-link-hover) !important;
+  --text-selection: var(--claude-selection) !important;
+  --interactive-accent: var(--claude-accent) !important;
+  --interactive-accent-hover: var(--claude-link-hover) !important;
+  --link-color: var(--claude-link) !important;
+  --link-color-hover: var(--claude-link-hover) !important;
+  --link-external-color: var(--claude-link) !important;
+  --nav-item-color: var(--claude-muted) !important;
+  --nav-item-color-hover: var(--claude-heading) !important;
+  --nav-item-color-active: var(--claude-heading) !important;
+  --nav-folder-item-color: var(--claude-text) !important;
+  --nav-collapse-icon-color: var(--claude-faint) !important;
+  --icon-color: var(--claude-muted) !important;
+  --tab-text-color: var(--claude-faint) !important;
+  --tab-text-color-active: var(--claude-heading) !important;
+  --tab-text-color-focused-active: var(--claude-heading) !important;
+  --tag-background: #30302e !important;
+  --tag-color: #c2c0b6 !important;
+  --caret-color: var(--claude-accent) !important;
+  --scrollbar-thumb-bg: var(--claude-scroll) !important;
+  --scrollbar-active-thumb-bg: var(--claude-scroll-hover) !important;
+}
+
+/* ---------- 字体与标题变量（不改动字号 --h*-size） ---------- */
+body.theme-light,
+body.theme-dark {
+  --font-interface-override: var(--claude-font-sans) !important;
+  --font-text-override: var(--claude-font-serif) !important;
+  --font-text: var(--claude-font-serif) !important;
+  --font-text-theme: var(--claude-font-serif) !important;
+
+  --inline-title-font: var(--claude-font-serif) !important;
+  --inline-title-color: var(--claude-heading) !important;
+
+  --h1-font: var(--claude-font-serif) !important;
+  --h2-font: var(--claude-font-serif) !important;
+  --h3-font: var(--claude-font-serif) !important;
+  --h4-font: var(--claude-font-serif) !important;
+  --h5-font: var(--claude-font-serif) !important;
+  --h6-font: var(--claude-font-serif) !important;
+
+  --h1-color: var(--claude-heading) !important;
+  --h2-color: var(--claude-heading) !important;
+  --h3-color: var(--claude-heading) !important;
+  --h4-color: var(--claude-heading) !important;
+  --h5-color: var(--claude-heading) !important;
+  --h6-color: var(--claude-heading) !important;
+}
+
+/* ---------- 编辑区正文与光标（统一衬线体 + 紧凑字距） ---------- */
+body .markdown-source-view.mod-cm6 .cm-scroller,
+body .markdown-preview-view,
+body .markdown-rendered {
+  background-color: var(--claude-bg) !important;
+  color: var(--claude-text);
+  font-family: var(--claude-font-serif) !important;
+}
+
+/* 覆盖 text-spacing.css 偏松的全局 0.03em 字距，衬线体在 0.01em 下更精致 */
+body .cm-s-obsidian,
+body .markdown-preview-view {
+  letter-spacing: 0.01em !important;
+}
+
+body .markdown-source-view.mod-cm6 .cm-content {
+  caret-color: var(--claude-accent) !important;
+}
+
+body .markdown-source-view.mod-cm6 .cm-cursor,
+body .markdown-source-view.mod-cm6 .cm-cursor-primary {
+  border-left-color: var(--claude-accent) !important;
+  border-left-width: 2px !important;
+}
+
+body .markdown-source-view.mod-cm6 .cm-selectionBackground,
+body .markdown-preview-view ::selection,
+body .cm-s-obsidian ::selection {
+  background-color: var(--claude-selection) !important;
+}
+
+/* ---------- 一至六级标题：统一衬线墨黑、收紧字距、不改字号 ---------- */
+body .inline-title {
+  font-family: var(--claude-font-serif) !important;
+  color: var(--claude-heading) !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.01em !important;
+}
+
+/* 阅读模式 */
+body .markdown-rendered h1,
+body .markdown-rendered h2,
+body .markdown-rendered h3,
+body .markdown-rendered h4,
+body .markdown-rendered h5,
+body .markdown-rendered h6,
+body .markdown-preview-view h1,
+body .markdown-preview-view h2,
+body .markdown-preview-view h3,
+body .markdown-preview-view h4,
+body .markdown-preview-view h5,
+body .markdown-preview-view h6 {
+  font-family: var(--claude-font-serif) !important;
+  color: var(--claude-heading) !important;
+  letter-spacing: -0.01em !important;
+}
+
+body .markdown-rendered h1,
+body .markdown-rendered h2,
+body .markdown-preview-view h1,
+body .markdown-preview-view h2 {
+  font-weight: 700 !important;
+}
+
+body .markdown-rendered h3,
+body .markdown-rendered h4,
+body .markdown-rendered h5,
+body .markdown-rendered h6,
+body .markdown-preview-view h3,
+body .markdown-preview-view h4,
+body .markdown-preview-view h5,
+body .markdown-preview-view h6 {
+  font-weight: 600 !important;
+}
+
+/* 用极细底线与留白建立层级锚点 */
+body .markdown-rendered h1,
+body .markdown-preview-view h1 {
+  border-bottom: 1px solid var(--claude-heading-divider) !important;
+  padding-bottom: 0.25em !important;
+}
+
+body .markdown-preview-section:not(:first-child) h1 {
+  margin-top: 1.55em !important;
+}
+body .markdown-preview-section:not(:first-child) h2 {
+  margin-top: 1.35em !important;
+}
+body .markdown-preview-section:not(:first-child) h3 {
+  margin-top: 1.15em !important;
+}
+body .markdown-preview-section:not(:first-child) h4,
+body .markdown-preview-section:not(:first-child) h5,
+body .markdown-preview-section:not(:first-child) h6 {
+  margin-top: 0.95em !important;
+}
+
+/* 实时预览 / 源码模式（CodeMirror 6，排除行内代码与链接） */
+body .cm-s-obsidian .HyperMD-header-1,
+body .cm-s-obsidian .HyperMD-header-2,
+body .cm-s-obsidian .HyperMD-header-3,
+body .cm-s-obsidian .HyperMD-header-4,
+body .cm-s-obsidian .HyperMD-header-5,
+body .cm-s-obsidian .HyperMD-header-6,
+body .cm-s-obsidian .cm-header-1:not(.cm-inline-code):not(.cm-formatting-code):not(.cm-formatting-header):not(.cm-hmd-internal-link):not(.cm-link):not(.cm-url),
+body .cm-s-obsidian .cm-header-2:not(.cm-inline-code):not(.cm-formatting-code):not(.cm-formatting-header):not(.cm-hmd-internal-link):not(.cm-link):not(.cm-url),
+body .cm-s-obsidian .cm-header-3:not(.cm-inline-code):not(.cm-formatting-code):not(.cm-formatting-header):not(.cm-hmd-internal-link):not(.cm-link):not(.cm-url),
+body .cm-s-obsidian .cm-header-4:not(.cm-inline-code):not(.cm-formatting-code):not(.cm-formatting-header):not(.cm-hmd-internal-link):not(.cm-link):not(.cm-url),
+body .cm-s-obsidian .cm-header-5:not(.cm-inline-code):not(.cm-formatting-code):not(.cm-formatting-header):not(.cm-hmd-internal-link):not(.cm-link):not(.cm-url),
+body .cm-s-obsidian .cm-header-6:not(.cm-inline-code):not(.cm-formatting-code):not(.cm-formatting-header):not(.cm-hmd-internal-link):not(.cm-link):not(.cm-url) {
+  font-family: var(--claude-font-serif) !important;
+  color: var(--claude-heading) !important;
+  letter-spacing: -0.01em !important;
+}
+
+body .cm-s-obsidian .cm-header-1:not(.cm-inline-code):not(.cm-formatting-code):not(.cm-formatting-header),
+body .cm-s-obsidian .cm-header-2:not(.cm-inline-code):not(.cm-formatting-code):not(.cm-formatting-header) {
+  font-weight: 700 !important;
+}
+
+body .cm-s-obsidian .cm-header-3:not(.cm-inline-code):not(.cm-formatting-code):not(.cm-formatting-header),
+body .cm-s-obsidian .cm-header-4:not(.cm-inline-code):not(.cm-formatting-code):not(.cm-formatting-header),
+body .cm-s-obsidian .cm-header-5:not(.cm-inline-code):not(.cm-formatting-code):not(.cm-formatting-header),
+body .cm-s-obsidian .cm-header-6:not(.cm-inline-code):not(.cm-formatting-code):not(.cm-formatting-header) {
+  font-weight: 600 !important;
+}
+
+/* 实时预览下的一级标题底细线 */
+body .cm-s-obsidian .cm-line.HyperMD-header-1 {
+  border-bottom: 1px solid var(--claude-heading-divider) !important;
+  padding-bottom: 0.2em !important;
+  margin-bottom: 0.35em !important;
+}
+
+/* 编辑时展开的 # 标记弱化为浅灰，不再显示 Monokai 橘色 */
+body .cm-s-obsidian span.cm-formatting-header {
+  color: var(--claude-faint) !important;
+  font-family: var(--font-monospace) !important;
+  font-weight: 400 !important;
+}
+
+/* ---------- 侧栏 / 标签页 / 引用块 / 分割线 ---------- */
+body .nav-file .nav-file-title.is-active,
+body .nav-file .is-active {
+  background-color: var(--claude-hover) !important;
+  --background-secondary-alt: var(--claude-hover) !important;
+  --text-normal: var(--claude-heading) !important;
+  color: var(--claude-heading) !important;
+  border-radius: 6px;
+}
+
+body:not(.is-grabbing) .nav-file .nav-file-title:hover:not(.is-active),
+body:not(.is-grabbing) .nav-folder .nav-folder-title:hover:not(.is-active) {
+  background-color: var(--claude-hover) !important;
+  border-radius: 6px;
+}
+
+body .horizontal-tab-nav-item.is-active,
+body .vertical-tab-nav-item.is-active {
+  background-color: var(--claude-hover) !important;
+  color: var(--claude-heading) !important;
+}
+
+body .markdown-rendered blockquote,
+body .markdown-preview-view blockquote {
+  border-left: 2px solid var(--claude-quote-border) !important;
+  background-color: transparent !important;
+  color: var(--claude-quote-text) !important;
+  padding: 0.2em 0 0.2em 1em !important;
+}
+
+body .markdown-rendered hr,
+body .markdown-preview-view hr {
+  border: none !important;
+  border-top: 1px solid var(--claude-border) !important;
+}
+
+body a.tag,
+body a.tag:hover {
+  background-color: var(--tag-background) !important;
+  color: var(--tag-color) !important;
+  border-radius: 4px;
+}
+
+/* ---------- 复选框对齐陶土橘强调色 ---------- */
+body .markdown-preview-view .task-list-item-checkbox:checked,
+body input[type="checkbox"]:checked {
+  background-color: var(--claude-accent) !important;
+  border-color: var(--claude-accent) !important;
+}
+
+/* ---------- 列表与标题的粗体保持衬线厚重感 ---------- */
+body .markdown-rendered strong,
+body .markdown-preview-view strong,
+body .cm-s-obsidian .cm-strong {
+  font-weight: 700;
+  color: var(--claude-heading);
+}
