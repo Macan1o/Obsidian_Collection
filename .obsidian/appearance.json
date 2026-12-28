@@ -7,7 +7,8 @@
     "hide-properties-heading",
     "inline-code-style",
     "table-style",
-    "claude-paper-style"
+    "claude-paper-style",
+    "hide-mermaid-inner-zoom"
   ],
   "cssTheme": "Monokai",
   "accentColor": "#a0b3ba",

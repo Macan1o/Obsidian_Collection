@@ -1,0 +1,13 @@
+/* 仅隐藏 Mermaid 图表内部重复的缩放控制条（保留右侧 mermaid-zoom 面板） */
+
+/* Obsidian 内置 Pele 缩放浮钮（+ / − / ↻） */
+.mermaid .pele.pele-zoom,
+.pele-zoom {
+  display: none !important;
+}
+
+/* mermaid-view 注入的重复工具栏 */
+.mermaid-diagram-wrapper > .mermaid-toolbar,
+.mermaid-toolbar {
+  display: none !important;
+}
