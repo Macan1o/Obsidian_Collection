@@ -682,7 +682,7 @@
   "libraryStorageMode": "vault",
   "linkOpacity": 1,
   "linkPrefix": "",
-  "loadChineseFonts": false,
+  "loadChineseFonts": true,
   "loadJapaneseFonts": false,
   "loadKoreanFonts": false,
   "loadPropertySuggestions": false,
