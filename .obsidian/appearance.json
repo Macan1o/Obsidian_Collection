@@ -8,7 +8,8 @@
     "inline-code-style",
     "table-style",
     "claude-paper-style",
-    "hide-mermaid-inner-zoom"
+    "hide-mermaid-inner-zoom",
+    "codeblock-style"
   ],
   "cssTheme": "Monokai",
   "accentColor": "#a0b3ba",
